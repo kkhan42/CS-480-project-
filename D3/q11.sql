@@ -1,5 +1,12 @@
 USE helpdesk;
 
+-- Before: TK21 is In Progress with 0.0 hours
+SELECT   t.ticket_id, t.status, te.name AS technician, asg.hours_spent
+FROM     ticket t
+JOIN     assignment asg ON asg.ticket_id = t.ticket_id
+JOIN     technician te  ON te.technician_id = asg.technician_id
+WHERE    t.ticket_id = 'TK21';
+
 -- Q11: Resolve TK21 in one transaction (R16, R18, R19).
 START TRANSACTION;
 
