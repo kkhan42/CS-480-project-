@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# MySQL Workbench backups and local files
+*.mwb.bak
+*.mwb.beforeupdate
+*.log
+# credentials
+.env
+*.cnf
