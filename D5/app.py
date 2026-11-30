@@ -1,6 +1,4 @@
 """
-D5 - Lightweight front end for the helpdesk database.
-
 A command-line menu program with four features:
   1. List page      - every row of the ticket table, read live from MySQL
   2. Search/filter  - tickets whose title matches a keyword (WHERE title LIKE ?)
@@ -10,8 +8,6 @@ A command-line menu program with four features:
   4. Insert form    - add a ticket (FKs to requester, issue_category, room);
                       database errors are shown instead of crashing
 
-All SQL goes through parameterized queries (%s placeholders); user input is
-never concatenated into SQL text.
 """
 
 import getpass
@@ -22,10 +18,7 @@ from datetime import datetime
 import mysql.connector
 from mysql.connector import Error
 
-
-# --------------------------------------------------------------------------
 # Connection
-# --------------------------------------------------------------------------
 
 def get_connection():
     """Open a connection using environment variables (see README.md)."""
@@ -40,10 +33,7 @@ def get_connection():
         database=os.environ.get("DB_NAME", "helpdesk"),
     )
 
-
-# --------------------------------------------------------------------------
 # Small helpers (our own thin wrapper, no ORM)
-# --------------------------------------------------------------------------
 
 def run_query(conn, sql, params=()):
     """Run a parameterized SELECT and return (column_names, rows)."""
@@ -85,10 +75,7 @@ def prompt(label, default=None):
     value = input(f"{label}{suffix}: ").strip()
     return value if value else default
 
-
-# --------------------------------------------------------------------------
 # Feature 1: List page
-# --------------------------------------------------------------------------
 
 LIST_SQL = """
 SELECT   ticket_id, title, priority, status, created_at,
@@ -103,10 +90,7 @@ def list_tickets(conn):
     cols, rows = run_query(conn, LIST_SQL)
     print_table(cols, rows)
 
-
-# --------------------------------------------------------------------------
 # Feature 2: Search / filter
-# --------------------------------------------------------------------------
 
 STATUSES = ["Open", "In Progress", "Resolved", "Closed"]
 
@@ -137,9 +121,7 @@ def search_tickets(conn):
     print_table(cols, rows)
 
 
-# --------------------------------------------------------------------------
 # Feature 3: Report (D4 Q7 - JOIN + window function)
-# --------------------------------------------------------------------------
 
 REPORT_SQL = """
 SELECT   asg.technician_id, te.name, asg.ticket_id,
@@ -157,10 +139,7 @@ def report(conn):
     cols, rows = run_query(conn, REPORT_SQL)
     print_table(cols, rows)
 
-
-# --------------------------------------------------------------------------
 # Feature 4: Insert form (ticket has FKs to requester, issue_category, room)
-# --------------------------------------------------------------------------
 
 INSERT_SQL = """
 INSERT INTO ticket (ticket_id, title, description, created_at, priority,
@@ -196,10 +175,7 @@ def insert_ticket(conn):
     finally:
         cur.close()
 
-
-# --------------------------------------------------------------------------
 # Menu
-# --------------------------------------------------------------------------
 
 MENU = [
     ("List all tickets", list_tickets),
